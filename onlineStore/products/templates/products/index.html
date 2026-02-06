@@ -1,0 +1,19 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+
+{% block content %}
+<h2 style="margin-bottom: 30px; text-align:center; color:#2c3e50;">Our Products</h2>
+
+<div class="product-grid">
+    {% for product in products %}
+    <div class="product-card">
+        <img src="{% static 'images/'|add:product.image %}" alt="{{ product.name }}">
+        <h3>{{ product.name }}</h3>
+        <p>Price: ${{ product.price }}</p>
+        <p>Stock: {{ product.stock }}</p>
+        <a href="{% url 'product_detail' product.id %}" class="btn">Show</a>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+
+{% block content %}
+<div style="max-width: 900px; margin: 50px auto; background-color: white; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-wrap: wrap;">
+
+    <!-- Product Image -->
+    <div style="flex: 1 1 300px; text-align: center; padding: 20px;">
+        <img src="{% static 'images/'|add:product.image %}" alt="{{ product.name }}" style="width: 100%; max-width: 400px; border-radius: 10px; object-fit: cover;">
+    </div>
+
+    <!-- Product Info -->
+    <div style="flex: 1 1 400px; padding: 30px;">
+        <h2 style="margin-bottom: 20px; color: #2c3e50;">{{ product.name }}</h2>
+        <p style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">Price: ${{ product.price }}</p>
+        <p style="margin-bottom: 15px;">Stock: {{ product.stock }}</p>
+        <p style="margin-bottom: 20px; color: #555;">This is a placeholder description for the product. You can add details like features, specifications, or other info here.</p>
+
+        <a href="{% url 'products_index' %}" class="btn">Back to Products</a>
+    </div>
+</div>
+{% endblock %}
