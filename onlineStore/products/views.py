@@ -1,3 +1,4 @@
+from django.http import Http404
 from django.shortcuts import render
 
 # Create your views here.
@@ -19,4 +20,8 @@ def detail(request, product_id):
         if p["id"] == product_id:
             byproduct = p
             break
+        
+    if byproduct is None:
+        raise Http404("Product not found")  
+    
     return render(request, template_name='products/product_detail.html', context={'product': byproduct})
