@@ -1,24 +1,34 @@
 from django.http import Http404
-from django.shortcuts import render
-
-# Create your views here.
-
-products_list = [
-    {"id": 1, "name": "Laptop", "image": "laptop.jpg", "price": 1000, "stock": 5},
-    {"id": 2, "name": "Phone", "image": "Mobile_new.jpg", "price": 500, "stock": 5},
-    {"id": 3, "name": "earbuds", "image": "earbuds.jpg", "price": 100, "stock": 10},
-]
+from django.shortcuts import redirect, render , get_object_or_404
+from products.models import Product
 
 
+
+
+# List all products
 def index(request):
-    return render(request, template_name='products/index.html', context={'products': products_list})
+    products = Product.objects.all()
+    return render(request, template_name='products/index.html', context={'products': products})
 
 
+# Show product details
 def detail(request, product_id):
-    byproduct = []
-    for p in products_list:
-        if p["id"] == product_id:
-            byproduct = p
-            break
+    myproduct = get_object_or_404(Product, id = product_id)
+    return render(request, template_name='products/product_detail.html', context={'product': myproduct})
+
+
+# Create a new product (using static image names)
+def create(request):
+    if request.method == 'POST':
+        name = request.POST.get('name')
+        stock = request.POST.get('stock')
+        price = request.POST.get('price')
+        image = request.POST.get('image')  
+        description = request.POST.get('description')
     
-    return render(request, template_name='products/product_detail.html', context={'product': byproduct})
+        product = Product(name=name, stock=stock, price=price, image=image, description=description)
+
+        product.save()
+        return redirect('products_index')
+
+    return render(request, 'products/product_create.html')

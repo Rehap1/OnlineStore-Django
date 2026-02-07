@@ -1,0 +1,37 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+<div style="max-width: 600px; margin: 50px auto; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.1);">
+    <h2 style="text-align:center; color:#2c3e50; margin-bottom: 25px;">Create New Product</h2>
+
+    <form method="post" action="">
+        {% csrf_token %}
+
+        <label for="name" style="font-weight:600; display:block; margin-bottom:5px;">Product Name:</label>
+        <input type="text" name="name" id="name" placeholder="Enter product name" required
+               style="width:100%; padding:10px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc;">
+
+        <label for="price" style="font-weight:600; display:block; margin-bottom:5px;">Price ($):</label>
+        <input type="number" name="price" id="price" placeholder="Enter price" step="0.01" required
+               style="width:100%; padding:10px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc;">
+
+        <label for="stock" style="font-weight:600; display:block; margin-bottom:5px;">Stock:</label>
+        <input type="number" name="stock" id="stock" placeholder="Enter stock quantity" required
+               style="width:100%; padding:10px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc;">
+
+        <label for="image" style="font-weight:600; display:block; margin-bottom:5px;">Image Filename:</label>
+        <input type="text" name="image" id="image" placeholder="e.g., laptop.jpg" required
+               style="width:100%; padding:10px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc;">
+
+        <label for="description" style="font-weight:600; display:block; margin-bottom:5px;">Description:</label>
+        <textarea name="description" id="description" rows="4" placeholder="Enter description" required
+                  style="width:100%; padding:10px; margin-bottom:20px; border-radius:6px; border:1px solid #ccc;"></textarea>
+
+        <button type="submit" class="btn-modern"
+                style="width:100%; padding:12px; background:#27ae60; color:white; font-weight:600; border-radius:6px;">
+            Create Product
+        </button>
+    </form>
+</div>
+{% endblock %}

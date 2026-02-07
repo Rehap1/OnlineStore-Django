@@ -22,7 +22,7 @@
         border-radius: 12px;
         overflow: hidden;
         transition: transform 0.3s ease, box-shadow 0.3s ease;
-        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
         border: 1px solid #eee;
         display: flex;
         flex-direction: column;
@@ -30,7 +30,7 @@
 
     .product-card:hover {
         transform: translateY(-5px);
-        box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.1);
     }
 
     /* Fixed the gap here */
@@ -40,14 +40,17 @@
         display: flex;
         justify-content: center;
         align-items: center;
-        padding-top: 20px; /* Space above the image */
-        background: #fdfdfd; 
+        padding-top: 20px;
+        /* Space above the image */
+        background: #fdfdfd;
     }
 
     .product-img {
-        width: 180px; /* Increased slightly for better look */
+        width: 180px;
+        /* Increased slightly for better look */
         height: 180px;
-        object-fit: contain; /* Keeps image proportions perfect */
+        object-fit: contain;
+        /* Keeps image proportions perfect */
         transition: transform 0.4s ease;
     }
 
@@ -65,11 +68,19 @@
         font-weight: bold;
     }
 
-    .in-stock { background: #e1f7e7; color: #27ae60; }
-    .out-of-stock { background: #ffebee; color: #c0392b; }
+    .in-stock {
+        background: #e1f7e7;
+        color: #27ae60;
+    }
+
+    .out-of-stock {
+        background: #ffebee;
+        color: #c0392b;
+    }
 
     .product-info {
-        padding: 15px 20px 20px 20px; /* Reduced top padding */
+        padding: 15px 20px 20px 20px;
+        /* Reduced top padding */
         text-align: center;
     }
 
@@ -116,11 +127,21 @@
 <section class="products-section">
     <div class="container">
         <h2 class="section-title">Premium Collection</h2>
+        <!-- Add the create button -->
+        <div style="text-align: right; margin-bottom: 20px;">
+            <a href="{% url 'product_create' %}" 
+               class="btn-modern" 
+               style="display: inline-block; padding: 10px 15px; background: #27ae60; color: white; border-radius: 6px; font-weight: 600; text-decoration: none; transition: 0.2s;">
+                + Create New Product
+            </a>
+        </div>
         <div class="product-grid">
+
             {% for product in products %}
             <div class="product-card">
                 <div class="product-image-wrapper">
-                    <img src="{% static 'images/'|add:product.image %}" alt="{{ product.name }}" class="product-img" style="width: 150px; height: 150px;">
+                    <img src="{% static 'images/'|add:product.image %}" alt="{{ product.name }}" class="product-img"
+                        style="width: 150px; height: 150px;">
                     {% if product.stock > 0 %}
                     <span class="badge in-stock">In Stock</span>
                     {% else %}
