@@ -1,0 +1,124 @@
+{% extends 'layouts/base.html' %}
+
+{% block content %}
+<style>
+    .about-section {
+        max-width: 900px;
+        margin: 60px auto;
+        padding: 0 20px;
+    }
+
+    .about-header {
+        text-align: center;
+        margin-bottom: 50px;
+    }
+
+    .about-header h2 {
+        font-size: 3rem;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+        font-weight: 800;
+        letter-spacing: -1px;
+    }
+
+    .accent-line {
+        width: 60px;
+        height: 4px;
+        background: #6c5ce7;
+        margin: 0 auto;
+        border-radius: 2px;
+    }
+
+    .about-card {
+        background-color: white;
+        padding: 50px;
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(0,0,0,0.03);
+        border: 1px solid #f0f0f0;
+    }
+
+    .about-text {
+        font-size: 1.15rem;
+        line-height: 1.9;
+        color: #4a4a4a;
+        margin-bottom: 40px;
+    }
+
+    /* Values Grid */
+    .values-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        gap: 20px;
+        margin-top: 40px;
+    }
+
+    .value-item {
+        padding: 25px;
+        background: #f8f9fa;
+        border-radius: 15px;
+        text-align: center;
+        transition: transform 0.3s ease;
+    }
+
+    .value-item:hover {
+        transform: translateY(-5px);
+        background: #fff;
+        box-shadow: 0 10px 20px rgba(108, 92, 231, 0.1);
+    }
+
+    .value-item h4 {
+        color: #6c5ce7;
+        margin-bottom: 10px;
+        font-size: 1.1rem;
+    }
+
+    .value-item p {
+        font-size: 0.9rem;
+        color: #777;
+        margin: 0;
+    }
+
+    @media (max-width: 600px) {
+        .about-card { padding: 30px; }
+        .about-header h2 { font-size: 2.2rem; }
+    }
+</style>
+
+<div class="about-section">
+    <div class="about-header">
+        <h2>Our Story</h2>
+        <div class="accent-line"></div>
+    </div>
+
+    <div class="about-card">
+        <div class="about-text">
+            <p>
+                Welcome to <strong>Online Store</strong>. We believe that shopping should be more than just a transaction—it should be an experience. 
+                What started as a small passion for quality gadgets has grown into a curated collection of products 
+                designed to elevate your everyday life.
+            </p>
+            <br>
+            <p>
+                Our team is dedicated to sourcing items that balance innovation with timeless design. 
+                Whether you're looking for the latest in tech or essential daily accessories, we ensure 
+                every product meets our strict standards for durability and style.
+            </p>
+        </div>
+
+        <div class="values-grid">
+            <div class="value-item">
+                <h4>Quality First</h4>
+                <p>Only the best materials and brands make our cut.</p>
+            </div>
+            <div class="value-item">
+                <h4>Fast Shipping</h4>
+                <p>Delivered to your door with care and speed.</p>
+            </div>
+            <div class="value-item">
+                <h4>24/7 Support</h4>
+                <p>We're here to help you whenever you need us.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

@@ -5,7 +5,7 @@ from django.shortcuts import render
 
 products_list = [
     {"id": 1, "name": "Laptop", "image": "laptop.jpg", "price": 1000, "stock": 5},
-    {"id": 2, "name": "Phone", "image": "Mobile.jpg", "price": 500, "stock": 5},
+    {"id": 2, "name": "Phone", "image": "Mobile_new.jpg", "price": 500, "stock": 5},
     {"id": 3, "name": "earbuds", "image": "earbuds.jpg", "price": 100, "stock": 10},
 ]
 
@@ -20,8 +20,5 @@ def detail(request, product_id):
         if p["id"] == product_id:
             byproduct = p
             break
-        
-    if byproduct is None:
-        raise Http404("Product not found")  
     
     return render(request, template_name='products/product_detail.html', context={'product': byproduct})

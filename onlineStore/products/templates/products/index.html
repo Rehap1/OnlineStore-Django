@@ -1,19 +1,144 @@
 {% extends 'layouts/base.html' %}
 {% load static %}
 
-
 {% block content %}
-<h2 style="margin-bottom: 30px; text-align:center; color:#2c3e50;">Our Products</h2>
 
-<div class="product-grid">
-    {% for product in products %}
-    <div class="product-card">
-        <img src="{% static 'images/'|add:product.image %}" alt="{{ product.name }}">
-        <h3>{{ product.name }}</h3>
-        <p>Price: ${{ product.price }}</p>
-        <p>Stock: {{ product.stock }}</p>
-        <a href="{% url 'product_detail' product.id %}" class="btn">Show</a>
+
+<style>
+    .products-section {
+        padding: 40px 0;
+        background-color: #f8f9fa;
+    }
+
+    .product-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 25px;
+        padding: 20px;
+    }
+
+    .product-card {
+        background: #ffffff;
+        border-radius: 12px;
+        overflow: hidden;
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+        border: 1px solid #eee;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 20px rgba(0,0,0,0.1);
+    }
+
+    /* Fixed the gap here */
+    .product-image-wrapper {
+        position: relative;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding-top: 20px; /* Space above the image */
+        background: #fdfdfd; 
+    }
+
+    .product-img {
+        width: 180px; /* Increased slightly for better look */
+        height: 180px;
+        object-fit: contain; /* Keeps image proportions perfect */
+        transition: transform 0.4s ease;
+    }
+
+    .product-card:hover .product-img {
+        transform: scale(1.05);
+    }
+
+    .badge {
+        position: absolute;
+        top: 10px;
+        right: 10px;
+        padding: 4px 10px;
+        border-radius: 6px;
+        font-size: 0.7rem;
+        font-weight: bold;
+    }
+
+    .in-stock { background: #e1f7e7; color: #27ae60; }
+    .out-of-stock { background: #ffebee; color: #c0392b; }
+
+    .product-info {
+        padding: 15px 20px 20px 20px; /* Reduced top padding */
+        text-align: center;
+    }
+
+    .product-info h3 {
+        margin: 0 0 8px 0;
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    .product-meta {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 15px;
+    }
+
+    .price {
+        font-size: 1.3rem;
+        font-weight: 700;
+        color: #6c5ce7;
+    }
+
+    .stock-count {
+        font-size: 0.8rem;
+        color: #888;
+    }
+
+    .btn-modern {
+        display: block;
+        padding: 10px;
+        background: #1a1a1a;
+        color: white;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: 600;
+        font-size: 0.9rem;
+        transition: 0.2s;
+    }
+
+    .btn-modern:hover {
+        background: #6c5ce7;
+    }
+</style>
+<section class="products-section">
+    <div class="container">
+        <h2 class="section-title">Premium Collection</h2>
+        <div class="product-grid">
+            {% for product in products %}
+            <div class="product-card">
+                <div class="product-image-wrapper">
+                    <img src="{% static 'images/'|add:product.image %}" alt="{{ product.name }}" class="product-img" style="width: 150px; height: 150px;">
+                    {% if product.stock > 0 %}
+                    <span class="badge in-stock">In Stock</span>
+                    {% else %}
+                    <span class="badge out-of-stock">Sold Out</span>
+                    {% endif %}
+                </div>
+
+                <div class="product-info">
+                    <h3>{{ product.name }}</h3>
+                    <div class="product-meta">
+                        <span class="price">${{ product.price }}</span>
+                        <span class="stock-count">{{ product.stock }} units left</span>
+                    </div>
+                    <a href="{% url 'product_detail' product.id %}" class="btn-modern">View Details</a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
     </div>
-    {% endfor %}
-</div>
+</section>
 {% endblock %}

@@ -1,23 +1,166 @@
 {% extends 'layouts/base.html' %}
 {% load static %}
 
-
 {% block content %}
-<div style="max-width: 900px; margin: 50px auto; background-color: white; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); display: flex; flex-wrap: wrap;">
+<style>
+    .detail-container {
+        max-width: 1000px;
+        margin: 50px auto;
+        background-color: white;
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.05);
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+        overflow: hidden;
+        border: 1px solid #eee;
+    }
 
-    <!-- Product Image -->
-    <div style="flex: 1 1 300px; text-align: center; padding: 20px;">
-        <img src="{% static 'images/'|add:product.image %}" alt="{{ product.name }}" style="width: 100%; max-width: 400px; border-radius: 10px; object-fit: cover;">
+    /* Image Side */
+    .detail-image-section {
+        background-color: #fdfdfd;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 40px;
+        border-right: 1px solid #f0f0f0;
+    }
+
+    .detail-img {
+        width: 100%;
+        max-width: 400px;
+        height: auto;
+        object-fit: contain;
+        transition: transform 0.5s ease;
+    }
+
+    .detail-img:hover {
+        transform: scale(1.05);
+    }
+
+    /* Content Side */
+    .detail-info-section {
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+    }
+
+    .product-category {
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        font-weight: 700;
+        color: #6c5ce7;
+        letter-spacing: 2px;
+        margin-bottom: 10px;
+    }
+
+    .detail-title {
+        font-size: 2.5rem;
+        color: #1a1a1a;
+        margin-bottom: 15px;
+        line-height: 1.2;
+    }
+
+    .detail-price {
+        font-size: 2rem;
+        font-weight: 800;
+        color: #2d3436;
+        margin-bottom: 20px;
+    }
+
+    .detail-stock {
+        display: inline-block;
+        padding: 4px 12px;
+        background: #e1f7e7;
+        color: #27ae60;
+        border-radius: 50px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        margin-bottom: 25px;
+    }
+
+    .detail-description {
+        color: #636e72;
+        line-height: 1.8;
+        margin-bottom: 40px;
+        font-size: 1.05rem;
+    }
+
+    /* Action Buttons */
+    .action-group {
+        display: flex;
+        gap: 15px;
+        align-items: center;
+    }
+
+    .btn-buy {
+        flex: 2;
+        background: #1a1a1a;
+        color: white;
+        text-align: center;
+        padding: 15px 30px;
+        border-radius: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        transition: all 0.3s ease;
+    }
+
+    .btn-buy:hover {
+        background: #6c5ce7;
+        transform: translateY(-2px);
+    }
+
+    .btn-back {
+        flex: 1;
+        text-align: center;
+        color: #636e72;
+        text-decoration: none;
+        font-size: 0.9rem;
+        font-weight: 500;
+        transition: color 0.2s;
+    }
+
+    .btn-back:hover {
+        color: #1a1a1a;
+    }
+
+    @media (max-width: 768px) {
+        .detail-info-section { padding: 30px; }
+        .detail-title { font-size: 1.8rem; }
+    }
+</style>
+
+<div class="detail-container">
+    <div class="detail-image-section">
+        <img src="{% static 'images/'|add:product.image %}" alt="{{ product.name }}" class="detail-img">
     </div>
 
-    <!-- Product Info -->
-    <div style="flex: 1 1 400px; padding: 30px;">
-        <h2 style="margin-bottom: 20px; color: #2c3e50;">{{ product.name }}</h2>
-        <p style="font-size: 20px; font-weight: bold; margin-bottom: 10px;">Price: ${{ product.price }}</p>
-        <p style="margin-bottom: 15px;">Stock: {{ product.stock }}</p>
-        <p style="margin-bottom: 20px; color: #555;">This is a placeholder description for the product. You can add details like features, specifications, or other info here.</p>
+    <div class="detail-info-section">
+        <span class="product-category">Official Product</span>
+        <h2 class="detail-title">{{ product.name }}</h2>
+        
+        <div class="detail-price">${{ product.price }}</div>
+        
+        <div>
+            <span class="detail-stock">
+                {% if product.stock > 0 %}
+                    ● {{ product.stock }} in stock
+                {% else %}
+                    ○ Out of stock
+                {% endif %}
+            </span>
+        </div>
 
-        <a href="{% url 'products_index' %}" class="btn">Back to Products</a>
+        <p class="detail-description">
+            Experience the pinnacle of quality with the {{ product.name }}. Designed for those who appreciate 
+            fine details and lasting durability. This product undergoes rigorous testing to ensure it meets our 
+            highest standards of excellence.
+        </p>
+
+        <div class="action-group">
+            <a href="#" class="btn-buy">Add to Cart</a>
+            <a href="{% url 'products_index' %}" class="btn-back">Return to Shop</a>
+        </div>
     </div>
 </div>
 {% endblock %}
