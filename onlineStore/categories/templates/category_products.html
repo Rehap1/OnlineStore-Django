@@ -1,0 +1,126 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+<style>
+    .products-container {
+        padding: 40px 20px;
+        background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        min-height: 100vh;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .products-header {
+        max-width: 1200px;
+        margin: 0 auto 40px;
+        background: white;
+        padding: 30px;
+        border-radius: 16px;
+        box-shadow: 0 8px 32px rgba(0, 0, 0, 0.05);
+        text-align: center;
+    }
+
+    .products-header h1 {
+        color: #2d3436;
+        font-size: 2rem;
+        margin: 0;
+        font-weight: 800;
+    }
+
+    .products-grid {
+        max-width: 1200px;
+        margin: 0 auto;
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 20px;
+    }
+
+    .product-card {
+        background: white;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        transition: transform 0.3s ease;
+    }
+
+    .product-card:hover {
+        transform: translateY(-5px);
+    }
+
+    .product-image {
+        width: 100%;
+        height: 220px;
+        object-fit: cover;
+        display: block;
+        background: #f8f9fa;
+    }
+
+    .product-info {
+        padding: 15px;
+        text-align: center;
+    }
+
+    .product-name {
+        font-size: 1.1rem;
+        font-weight: 600;
+        color: #2d3436;
+        margin: 0;
+        white-space: nowrap;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+    .back-button {
+        display: inline-block;
+        margin-bottom: 20px;
+        color: #6c5ce7;
+        text-decoration: none;
+        font-weight: 600;
+        transition: 0.2s;
+    }
+
+    .back-button:hover {
+        text-decoration: underline;
+    }
+
+    .empty-state {
+        text-align: center;
+        padding: 60px;
+        background: white;
+        border-radius: 16px;
+        max-width: 600px;
+        margin: 0 auto;
+    }
+</style>
+
+<div class="products-container">
+    <div class="products-header">
+        <a href="{% url 'category_list' %}" class="back-button">← Back to Categories</a>
+        <h1>{{ category.name }}</h1>
+    </div>
+
+    {% if products %}
+        <div class="products-grid">
+            {% for product in products %}
+                <div class="product-card">
+                    {% if product.image %}
+                        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image">
+                    {% else %}
+                        <div class="product-image" style="display: flex; align-items: center; justify-content: center; color: #b2bec3; font-size: 0.9rem;">
+                            No Image Available
+                        </div>
+                    {% endif %}
+                    
+                    <div class="product-info">
+                        <p class="product-name">{{ product.name }}</p>
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <p style="color: #636e72; font-size: 1.1rem;">No products found in this category.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

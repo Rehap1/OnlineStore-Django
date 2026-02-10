@@ -1,0 +1,230 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+
+<style>
+    :root {
+        --primary: #6c5ce7;
+        --primary-hover: #5b4bc4;
+        --bg-gradient: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+        --white: #ffffff;
+    }
+
+    .edit-container {
+        padding: 60px 20px;
+        background: var(--bg-gradient);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-family: 'Inter', sans-serif;
+    }
+
+    .form-wrapper {
+        width: 100%;
+        max-width: 550px;
+        background: var(--white);
+        padding: 40px;
+        border-radius: 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+    }
+
+    .form-title {
+        text-align: center;
+        font-size: 1.75rem;
+        font-weight: 800;
+        margin-bottom: 30px;
+        color: #2d3436;
+    }
+
+    /* Customizing the Table Layout */
+    table { width: 100%; border-collapse: collapse; }
+    table tr { display: flex; flex-direction: column; margin-bottom: 20px; }
+    table th { 
+        text-align: left; padding: 0 0 8px 0; background: none; 
+        border: none; font-size: 0.9rem; text-transform: uppercase; 
+        letter-spacing: 1px; color: #636e72;
+    }
+    table td { padding: 0; border: none; }
+
+    /* Modernizing Inputs */
+    input[type="text"], textarea, select {
+        width: 100%;
+        padding: 14px;
+        border: 2px solid #edf2f7;
+        border-radius: 12px;
+        transition: all 0.2s;
+        font-size: 1rem;
+    }
+
+    input:focus {
+        border-color: var(--primary);
+        box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+        outline: none;
+    }
+
+    /* The Modern Upload Zone */
+    .image-upload-wrapper {
+        position: relative;
+        border: 2px dashed #cbd5e0;
+        border-radius: 16px;
+        padding: 20px;
+        text-align: center;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        background: #f8fafc;
+    }
+
+    .image-upload-wrapper:hover {
+        border-color: var(--primary);
+        background: #f0f0ff;
+    }
+
+    .image-upload-wrapper img {
+        max-width: 120px;
+        border-radius: 12px;
+        margin-bottom: 10px;
+        display: block;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    /* Hide the ugly default Django file text */
+    input[type="file"] {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        top: 0;
+        left: 0;
+        opacity: 0;
+        cursor: pointer;
+    }
+
+    .upload-hint {
+        font-size: 0.85rem;
+        color: #718096;
+    }
+
+    .button-group {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 15px;
+        margin-top: 30px;
+    }
+
+    .btn-submit {
+        background: var(--primary);
+        color: white;
+        padding: 15px;
+        border-radius: 12px;
+        font-weight: 700;
+        border: none;
+        cursor: pointer;
+        transition: 0.3s;
+    }
+
+    .btn-submit:hover { background: var(--primary-hover); transform: translateY(-2px); }
+
+    .btn-cancel {
+        background: #f1f2f6;
+        color: #2d3436;
+        padding: 15px;
+        border-radius: 12px;
+        text-align: center;
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .image-upload-wrapper.has-new-file {
+        border-color: #27ae60;
+        background: #f0fff4;
+    }
+
+    .status-badge {
+        display: inline-block;
+        padding: 4px 12px;
+        border-radius: 20px;
+        font-size: 0.75rem;
+        font-weight: 700;
+        margin-bottom: 10px;
+        text-transform: uppercase;
+    }
+
+    .badge-current { background: #e2e8f0; color: #475569; }
+    .badge-new { background: #27ae60; color: white; }
+
+    .undo-button {
+        margin-top: 10px;
+        font-size: 0.8rem;
+        color: #e74c3c;
+        cursor: pointer;
+        text-decoration: underline;
+        display: none; /* Hidden by default */
+    }
+</style>
+
+<div class="edit-container">
+    <div class="form-wrapper">
+        <h2 class="form-title">Edit Category</h2>
+
+        <form method="post" enctype="multipart/form-data" id="editForm">
+            {% csrf_token %}
+            <table>
+                {{ form.as_table }}
+            </table>
+
+            <div class="button-group">
+                <button type="submit" class="btn-submit">Save Changes</button>
+                <a href="{% url 'category_list' %}" class="btn-cancel">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const fileInput = document.querySelector('input[type="file"]');
+    
+    if (fileInput) {
+        const wrapper = document.createElement('div');
+        wrapper.className = 'image-upload-wrapper';
+        
+        // Find current image from Django's auto-generated link
+        const currentImgLink = fileInput.parentElement.querySelector('a');
+        const initialSrc = currentImgLink ? currentImgLink.href : 'https://via.placeholder.com/150?text=No+Image';
+
+        wrapper.innerHTML = `
+            <span id="upload-status" class="status-badge badge-current">Current Image</span>
+            <img id="preview-img" src="${initialSrc}" alt="Preview">
+            <div id="upload-text" class="upload-hint">
+                <strong>Click to replace</strong> or drag & drop
+            </div>
+        `;
+
+        // Inject the wrapper and hide the default input
+        fileInput.parentNode.insertBefore(wrapper, fileInput);
+        wrapper.appendChild(fileInput);
+
+        const previewImg = document.getElementById('preview-img');
+        const statusBadge = document.getElementById('upload-status');
+
+        fileInput.addEventListener('change', function() {
+            const file = this.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    // Visually confirm the change
+                    previewImg.src = e.target.result;
+                    wrapper.classList.add('has-new-file');
+                    statusBadge.innerText = "New Replacement Selected";
+                    statusBadge.className = "status-badge badge-new";
+                }
+                reader.readAsDataURL(file);
+            }
+        });
+    }
+});
+</script>
+
+{% endblock %}

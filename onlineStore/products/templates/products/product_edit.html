@@ -1,0 +1,59 @@
+{% extends 'layouts/base.html' %}
+{% load static %}
+
+{% block content %}
+<div
+    style="max-width: 600px; margin: 50px auto; background-color: white; padding: 30px; border-radius: 12px; box-shadow: 0 6px 15px rgba(0,0,0,0.1);">
+    <h2 style="text-align:center; color:#2c3e50; margin-bottom: 25px;">Update Product</h2>
+
+    <form method="post" action="{% url 'product_edit' product.id %}" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        <label for="name" style="font-weight:600; display:block; margin-bottom:5px;">Product Name:</label>
+        <input type="text" name="name" id="name" value="{{ product.name }}" required
+            style="width:100%; padding:10px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc;">
+
+        <label for="category" style="font-weight:600; display:block; margin-bottom:5px;">Category:</label>
+        <select name="category" id="category" required
+                style="width:100%; padding:10px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc;">
+            <option value="">-- Select a Category --</option>
+            {% for category in categories %}
+                <option value="{{ category.id }}" {% if product.category.id == category.id %}selected{% endif %}>{{ category.name }}</option>
+            {% endfor %}
+        </select>
+
+        <label for="price" style="font-weight:600; display:block; margin-bottom:5px;">Price ($):</label>
+        <input type="number" name="price" id="price" value="{{ product.price }}" step="0.01" required
+            style="width:100%; padding:10px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc;">
+
+        <label for="stock" style="font-weight:600; display:block; margin-bottom:5px;">Stock:</label>
+        <input type="number" name="stock" id="stock" value="{{ product.stock }}" required
+            style="width:100%; padding:10px; margin-bottom:15px; border-radius:6px; border:1px solid #ccc;">
+
+        <label for="image" style="font-weight:600; display:block; margin-bottom:5px;">Product Image (upload to replace):</label>
+        <input type="file" name="image" id="image" accept="image/*"
+            style="width:100%; padding:8px; margin-bottom:10px; border-radius:6px; border:1px solid #ccc;">
+
+        {% if product.image %}
+        <div style="margin-bottom:15px;">
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" style="max-width:160px; display:block; border-radius:8px;">
+        </div>
+        {% endif %}
+
+        <label for="description" style="font-weight:600; display:block; margin-bottom:5px;">Description:</label>
+        <textarea name="description" id="description" rows="4" required
+            style="width:100%; padding:10px; margin-bottom:20px; border-radius:6px; border:1px solid #ccc;">{{ product.description }}</textarea>
+
+        <div style="display: flex; gap: 10px;">
+            <button type="submit" class="btn-modern"
+                style="flex: 2; padding: 12px; background:#6c5ce7; color:white; font-weight:600; border-radius:6px; border:none; cursor:pointer;">
+                Update Product
+            </button>
+            <a href="{% url 'products_index' %}"
+                style="flex: 1; padding: 12px; background:#eee; color:#333; font-weight:600; border-radius:6px; text-decoration:none; text-align:center;">
+                Cancel
+            </a>
+        </div>
+    </form>
+</div>
+{% endblock %}

@@ -132,7 +132,11 @@
 
 <div class="detail-container">
     <div class="detail-image-section">
-        <img src="{% static 'images/'|add:product.image %}" alt="{{ product.name }}" class="detail-img">
+        {% if product.image %}
+            <img src="{{ product.image.url }}" alt="{{ product.name }}" class="detail-img">
+        {% else %}
+            <img src="{% static 'images/placeholder.png' %}" alt="{{ product.name }}" class="detail-img">
+        {% endif %}
     </div>
 
     <div class="detail-info-section">
